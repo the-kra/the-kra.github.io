@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Elios · Tesla-Anmeldung</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#e6edf6;
+       font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .card{width:min(520px,90vw);padding:28px;border-radius:20px;background:rgba(255,255,255,.05);
+        border:1px solid rgba(255,255,255,.1)}
+  h1{margin:0 0 12px;font-size:22px}
+  p{color:#9fb0c4;margin:0 0 16px}
+  code{display:block;word-break:break-all;padding:14px;border-radius:12px;background:#000a;
+       font:13px ui-monospace,Menlo,monospace;margin-bottom:14px}
+  button{padding:10px 18px;border:0;border-radius:10px;background:#2f81f7;color:#fff;font-size:15px;cursor:pointer}
+  .err{color:#ff7b72}
+</style>
+</head>
+<body>
+<div class="card" id="box"></div>
+<script>
+  // Zeigt nur den Einmal-Code aus Teslas Rückleitung an. Nichts wird gespeichert oder versendet.
+  const q = new URLSearchParams(location.search);
+  const box = document.getElementById('box');
+  const code = q.get('code'), err = q.get('error');
+  if (code) {
+    box.innerHTML = '<h1>Tesla-Anmeldung erfolgreich</h1>' +
+      '<p>Diesen Code in Elios einfügen. Er gilt nur wenige Minuten und nur einmal.</p>' +
+      '<code id="c"></code><button id="b">Code kopieren</button>';
+    document.getElementById('c').textContent = code;
+    document.getElementById('b').onclick = async () => {
+      await navigator.clipboard.writeText(code);
+      document.getElementById('b').textContent = 'Kopiert ✓';
+    };
+  } else {
+    box.innerHTML = '<h1 class="err">Keine Freigabe erhalten</h1><p id="e"></p>';
+    document.getElementById('e').textContent = err ? ('Tesla meldet: ' + err) : 'Diese Seite wird nach der Tesla-Anmeldung aufgerufen.';
+  }
+  history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
